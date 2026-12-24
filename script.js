@@ -32,6 +32,65 @@ const buttonText = document.getElementById("buttonText");
 const message = document.getElementById("message");
 const messageBox = document.getElementById("messageBox");
 const giftIcon = document.getElementById("giftIcon");
+const clickCountNumber = document.getElementById("clickCountNumber");
+const clickCountImage = document.getElementById("clickCountImage");
+const kindReminder = document.getElementById("kindReminder");
+const closeReminder = document.getElementById("closeReminder");
+let clicksInMemory = 0;
+let reminderShownInMemory = false;
+let pendingCounterRequests = 0;
+let counterRequestInFlight = false;
+let counterRequestSequence = 0;
+
+function recordOpenClick() {
+  try {
+    const storedCount = Number(sessionStorage.getItem("christmas-open-click-count") || 0);
+    clicksInMemory = (Number.isFinite(storedCount) ? storedCount : 0) + 1;
+    sessionStorage.setItem("christmas-open-click-count", String(clicksInMemory));
+  } catch (error) {
+    console.error("Could not save the gift click count.", error);
+    clicksInMemory += 1;
+  }
+  return clicksInMemory;
+}
+
+function countGlobalOpenClick() {
+  clickCountNumber.hidden = false;
+  pendingCounterRequests += 1;
+  loadNextCounterRequest();
+}
+
+function loadNextCounterRequest() {
+  if (counterRequestInFlight || pendingCounterRequests === 0) return;
+
+  counterRequestInFlight = true;
+  pendingCounterRequests -= 1;
+  counterRequestSequence += 1;
+  clickCountImage.onload = () => {
+    counterRequestInFlight = false;
+    loadNextCounterRequest();
+  };
+  clickCountImage.onerror = () => {
+    counterRequestInFlight = false;
+    loadNextCounterRequest();
+  };
+  clickCountImage.src =
+    `https://hits.sh/danieln91.github.io/cadou-craciun-gift-opens.svg?click=${Date.now()}-${counterRequestSequence}`;
+}
+
+function shouldShowReminder(clickCount) {
+  if (clickCount <= 5 || reminderShownInMemory) return false;
+
+  try {
+    if (sessionStorage.getItem("christmas-click-reminder-shown")) return false;
+    sessionStorage.setItem("christmas-click-reminder-shown", "true");
+  } catch (error) {
+    console.error("Could not save the gift reminder state.", error);
+    reminderShownInMemory = true;
+  }
+  reminderShownInMemory = true;
+  return true;
+}
 
 function createSnow() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -74,6 +133,8 @@ function getNextWish() {
 }
 
 openButton.addEventListener("click", () => {
+  const clickCount = recordOpenClick();
+  countGlobalOpenClick();
   message.textContent = getNextWish();
   buttonText.textContent = "Open another gift";
   giftIcon.classList.remove("open");
@@ -83,6 +144,12 @@ openButton.addEventListener("click", () => {
     giftIcon.classList.add("open");
     messageBox.classList.add("revealing");
   });
+
+  if (shouldShowReminder(clickCount)) {
+    kindReminder.showModal();
+  }
 });
+
+closeReminder.addEventListener("click", () => kindReminder.close());
 
 createSnow();

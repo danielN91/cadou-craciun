@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=10" />
+    <link rel="stylesheet" href="styles.css?v=11" />
   </head>
   <body>
     <div class="snow" id="snow" aria-hidden="true"></div>
@@ -37,6 +37,13 @@
         <p id="message">Apasă butonul pentru gândul tău de Crăciun.</p>
       </div>
 
+      <p class="gift-counter" aria-live="polite">
+        <span id="clickCountNumber" class="counter-number" hidden>
+          <img id="clickCountImage" alt="" width="56" height="20" />
+        </span>
+        <span>cadouri deschise</span>
+      </p>
+
       <button type="button" id="openGift">
         <span class="button-sparkle" aria-hidden="true">✦</span>
         <span id="buttonText">Open gift</span>
@@ -48,6 +55,13 @@
       </div>
     </main>
 
-    <script src="script.js?v=9"></script>
+    <dialog class="kind-reminder" id="kindReminder" aria-labelledby="reminderTitle">
+      <span class="reminder-sparkle" aria-hidden="true">✦</span>
+      <h2 id="reminderTitle">Un gând bun pentru toți</h2>
+      <p>Ai deschis deja 5 cadouri. Lasă și altora bucuria să descopere un gând bun. Mulțumim că dai mai departe magia Crăciunului!</p>
+      <button type="button" id="closeReminder">Am înțeles</button>
+    </dialog>
+
+    <script src="script.js?v=11"></script>
   </body>
 </html>
