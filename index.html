@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="name" content="Cadoul Tău de Crăciun" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadoul tău de Crăciun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="snow" id="snow" aria-hidden="true"></div>
+
+    <main class="card">
+      <div class="lights" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="gift-icon" id="giftIcon" aria-hidden="true">
+        <div class="gift-lid"></div>
+        <div class="gift-box">
+          <span class="gift-ribbon"></span>
+        </div>
+        <div class="bow">
+          <span class="bow-left"></span>
+          <span class="bow-right"></span>
+        </div>
+      </div>
+
+      <p class="eyebrow">Un mic cadou pentru tine</p>
+      <h1>Crăciun fericit!</h1>
+
+      <div class="message-box" id="messageBox" aria-live="polite">
+        <span class="quote">“</span>
+        <p id="message">Apasa butonul pentru gandul tau de Craciun.</p>
+      </div>
+
+      <button type="button" id="openGift">
+        <span class="button-sparkle" aria-hidden="true">✦</span>
+        <span id="buttonText">Open gift</span>
+      </button>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
