@@ -272,6 +272,14 @@ h1 {
   top: 0;
   display: block;
   max-width: none;
+  filter: url(#counterNumberColor);
+}
+
+.svg-definitions {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 
 .counter-number[hidden] {
