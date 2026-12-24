@@ -255,6 +255,10 @@ h1 {
   font-size: 13px;
 }
 
+.gift-counter[hidden] {
+  display: none;
+}
+
 .counter-number {
   position: relative;
   display: inline-block;

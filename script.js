@@ -32,6 +32,7 @@ const buttonText = document.getElementById("buttonText");
 const message = document.getElementById("message");
 const messageBox = document.getElementById("messageBox");
 const giftIcon = document.getElementById("giftIcon");
+const giftCounter = document.getElementById("giftCounter");
 const clickCountNumber = document.getElementById("clickCountNumber");
 const clickCountImage = document.getElementById("clickCountImage");
 const kindReminder = document.getElementById("kindReminder");
@@ -55,6 +56,7 @@ function recordOpenClick() {
 }
 
 function countGlobalOpenClick() {
+  giftCounter.hidden = false;
   clickCountNumber.hidden = false;
   pendingCounterRequests += 1;
   loadNextCounterRequest();
