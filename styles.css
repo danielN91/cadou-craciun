@@ -256,18 +256,8 @@ h1 {
   line-height: 1.35;
 }
 
-.gift-counter strong {
-  min-width: 42px;
-  padding: 5px 8px;
-  border-radius: 999px;
-  color: var(--green);
-  background: rgba(232, 189, 106, 0.24);
-  font-size: 16px;
-  font-variant-numeric: tabular-nums;
-}
-
 .gift-counter img {
-  display: none;
+  display: inline-block;
   border-radius: 4px;
   vertical-align: middle;
 }

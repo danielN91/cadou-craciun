@@ -32,8 +32,6 @@ const buttonText = document.getElementById("buttonText");
 const message = document.getElementById("message");
 const messageBox = document.getElementById("messageBox");
 const giftIcon = document.getElementById("giftIcon");
-const giftCount = document.getElementById("giftCount");
-const giftCounterBadge = document.getElementById("giftCounterBadge");
 
 function createSnow() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -75,25 +73,6 @@ function getNextWish() {
   return wish;
 }
 
-async function updateGiftCounter() {
-  try {
-    const response = await fetch(
-      "https://hits.sh/danieln91.github.io/cadou-craciun.svg?v=2",
-      { cache: "no-store" }
-    );
-    const svg = await response.text();
-    const match = svg.match(/aria-label="hits: ([0-9]+)"/);
-    if (match) {
-      giftCount.textContent = Number(match[1]).toLocaleString("ro-RO");
-      giftCounterBadge.style.display = "none";
-    } else {
-      giftCounterBadge.style.display = "inline";
-    }
-  } catch {
-    giftCounterBadge.style.display = "inline";
-  }
-}
-
 openButton.addEventListener("click", () => {
   message.textContent = getNextWish();
   buttonText.textContent = "Open another gift";
@@ -107,4 +86,3 @@ openButton.addEventListener("click", () => {
 });
 
 createSnow();
-updateGiftCounter();
